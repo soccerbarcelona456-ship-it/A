@@ -67,22 +67,47 @@
 
       <!-- イベント一覧 -->
       <section class="list-section">
-        <div class="list-header">
+        <!-- ヘッダー行1: タイトル + ビュー切替 -->
+        <div class="list-header-top">
           <h2 class="section-title">
             <span class="icon">📅</span> イベント一覧
           </h2>
+          <div class="view-toggle">
+            <button class="view-btn active" data-view="list">≡ リスト</button>
+            <button class="view-btn" data-view="calendar">📅 カレンダー</button>
+          </div>
+        </div>
+
+        <!-- ヘッダー行2: ソート + フィルター（リストビュー用） -->
+        <div class="list-controls" id="listControls">
+          <div class="sort-group">
+            <button class="sort-btn active" data-sort="eventDate">🎤 開演日時順</button>
+            <button class="sort-btn" data-sort="ticketSaleDate">🎫 チケット販売日時順</button>
+          </div>
           <div class="filter-group">
             <button class="filter-btn active" data-filter="all">すべて</button>
             <button class="filter-btn" data-filter="upcoming">これから</button>
             <button class="filter-btn" data-filter="past">過去</button>
           </div>
         </div>
+
+        <!-- カレンダーナビ（カレンダービュー用） -->
+        <div class="cal-nav-bar" id="calNavBar" style="display:none">
+          <button class="cal-nav-btn" id="prevMonth">‹</button>
+          <span class="cal-month-label" id="calMonthLabel"></span>
+          <button class="cal-nav-btn" id="nextMonth">›</button>
+        </div>
+
+        <!-- リストビュー -->
         <div id="eventList" class="event-list">
           <div class="empty-state">
             <p>🌸 まだイベントが登録されていません</p>
             <p class="empty-sub">上のフォームから登録してみよう！</p>
           </div>
         </div>
+
+        <!-- カレンダービュー -->
+        <div id="calendarView" class="calendar-view" style="display:none"></div>
       </section>
     </main>
   </div>
