@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>推し活カレンダー ✨</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>✨ 推し活カレンダー ✨</h1>
+      <p class="subtitle">大切なイベントを忘れずに♪</p>
+    </header>
+
+    <main class="main">
+      <!-- 登録フォーム -->
+      <section class="form-section">
+        <h2 class="section-title">
+          <span class="icon">🎤</span> イベントを登録
+        </h2>
+        <form id="eventForm" class="form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="artistName">アーティスト名 <span class="required">*</span></label>
+              <input type="text" id="artistName" placeholder="例：〇〇グループ" required />
+            </div>
+            <div class="form-group">
+              <label for="eventName">公演名 <span class="required">*</span></label>
+              <input type="text" id="eventName" placeholder="例：LIVE TOUR 2026" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="venue">会場</label>
+              <input type="text" id="venue" placeholder="例：東京ドーム" />
+            </div>
+            <div class="form-group">
+              <label for="eventDate">開演日時 <span class="required">*</span></label>
+              <input type="datetime-local" id="eventDate" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ticketSaleDate">チケット販売開始日時</label>
+              <input type="datetime-local" id="ticketSaleDate" />
+            </div>
+            <div class="form-group">
+              <label for="lotteryDate">抽選結果日時</label>
+              <input type="datetime-local" id="lotteryDate" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="memo">メモ</label>
+            <textarea id="memo" rows="2" placeholder="席種、セトリ予想など..."></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              <span>💖</span> 登録する
+            </button>
+            <button type="button" id="cancelEdit" class="btn btn-secondary" style="display:none">
+              キャンセル
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- イベント一覧 -->
+      <section class="list-section">
+        <div class="list-header">
+          <h2 class="section-title">
+            <span class="icon">📅</span> イベント一覧
+          </h2>
+          <div class="filter-group">
+            <button class="filter-btn active" data-filter="all">すべて</button>
+            <button class="filter-btn" data-filter="upcoming">これから</button>
+            <button class="filter-btn" data-filter="past">過去</button>
+          </div>
+        </div>
+        <div id="eventList" class="event-list">
+          <div class="empty-state">
+            <p>🌸 まだイベントが登録されていません</p>
+            <p class="empty-sub">上のフォームから登録してみよう！</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 削除確認モーダル -->
+  <div id="deleteModal" class="modal-overlay" style="display:none">
+    <div class="modal">
+      <p class="modal-text">このイベントを削除しますか？</p>
+      <div class="modal-actions">
+        <button id="confirmDelete" class="btn btn-danger">削除する</button>
+        <button id="cancelDelete" class="btn btn-secondary">キャンセル</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
